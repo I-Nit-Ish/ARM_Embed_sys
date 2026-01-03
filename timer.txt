@@ -1,0 +1,73 @@
+
+#include <LPC214X.H>
+#include "lcd.h"
+#include <math.h>
+#define PLOCK 10
+#define PLLE 0
+#define PLLC 1
+#define counter_enable 0
+#define counter_reset 1
+
+void pll0_init();
+void _delay_ms(int );
+void counter_init();
+int value;
+char arr[7];
+int main()
+{  
+	lcd_init();
+	pll0_init();
+	counter_init();
+	while(1)
+	{
+		LCD_CMD_EN(0X01);			 
+			LCD_CMD_EN(0X80);
+			LCD_DATA_WR("NUMBER OF COUNT");
+		
+		do{ 
+       
+		value= T0TC;
+		
+		LCD_CMD_EN(0xc0);
+		sprintf(arr,"%d",value);
+		LCD_DATA_WR(arr);
+			  
+			  
+		  }while( T0TC!= (pow(2,32)));
+			  T0TCR=0x02;
+  } 
+return 0;
+}
+void counter_init()
+{
+	IO0DIR=IO0DIR|(0xff<<3);
+	IO0DIR=IO0DIR&~((1<<2)|(1<<4));//CAP0 PIN INPUT
+	PINSEL0=0x220;//PINSEL0=PINSEL0|(1<<5);
+	T0TCR=0x01;
+	T0CTCR=0x01;
+	T0TC=0;
+}
+void _delay_ms(int k)
+{
+	T1TC=0;
+	T1PR=14999;
+	T1PC=0;
+	T1CTCR=0x00;
+	T1TCR=0x01;
+	while(T1TC!= k);//1ms
+	T1TCR=0x02;
+}
+
+void pll0_init()
+{
+	PLL0CON=PLL0CON|(1<<PLLE);
+	PLL0FEED=0xAA;
+	PLL0FEED=0x55;
+	PLL0CFG=0x24;	
+	while( (PLL0STAT&(1<<PLOCK))==0);
+	PLL0CON=PLL0CON|(1<<PLLC)|(1<<PLLE);
+	PLL0FEED=0xAA;
+	PLL0FEED=0x55;
+	VPBDIV=0x00;
+}
+

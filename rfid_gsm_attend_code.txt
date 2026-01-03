@@ -1,0 +1,187 @@
+#include<lpc214x.h>
+#include<string.h>
+#define THRE 5
+#define TEMT 6
+#define RDR 0
+#define PLOCK 10
+
+#define lcdport IO0SET
+#define lcdportclr IOCLR0
+#define rs 12
+#define en 13
+
+void delay(int t)
+{
+		int i,j;
+		for(i=0;i<t;i++)
+		for(j=0;j<5000;j++);
+}
+
+void cmnd()
+{
+		lcdportclr=(1<<rs);
+//lcdportclr = (1<<rw);
+		lcdport = (1<<en);
+		delay(400);
+		lcdportclr=(1<<en);
+}
+void lcdcmd(char ch)
+{
+	lcdport = ((ch&0xf0)<<13);
+	cmnd();
+	lcdportclr = ((ch&0xf0)<<13);
+	
+	lcdport = (((ch<<4)&0xf0)<<13);
+	cmnd();
+	lcdportclr = (((ch<<4)&0xf0)<<13);
+}
+
+void daten()
+{
+	lcdport=(1<<rs);
+	//lcdportclr = (1<<rw);
+	lcdport = (1<<en);
+	delay(400);
+	lcdportclr=(1<<en);
+}
+
+void lcddata(char ch)
+{
+	lcdport = ((ch&0xf0)<<13);
+	daten();
+	lcdportclr = ((ch&0xf0)<<13);
+	
+	lcdport = (((ch<<4)&0xf0)<<13);
+	daten();
+	lcdportclr = (((ch<<4)&0xf0)<<13);
+}
+
+void lcdstring(char *str)
+{
+	int j;
+	for(j=0;str[j]!='\0';j++)
+	{
+		lcddata(str[j]);
+	}
+}
+void lcd_init()
+{
+	lcdcmd(0x02);
+	lcdcmd(0x28);
+	lcdcmd(0x01);
+	lcdcmd(0x0e);
+}
+
+void clk_init()
+{
+	PLL0CON=0x01;
+	PLL0CFG=0x24;
+	PLL0FEED=0xAA;
+	PLL0FEED=0x55;
+	while(!(PLL0STAT & (1<<PLOCK)));
+	PLL0CON=0x3;
+	PLL0FEED=0xAA;
+	PLL0FEED=0x55;
+	VPBDIV=0x00;
+}
+
+void txstring(char *str)
+{
+	while(*str)
+	{
+		U0THR=*str;
+		while(!(U0LSR & (1<<TEMT)));
+		U0FCR=0x07;
+		str++;
+	}
+}
+
+int main()
+{
+	char i,rcv_code[13],std1[]="120088F2DBB3",std2[]="120088F2C1A9";
+	char atnd1=0,atnd2=0;
+	PINSEL0=0x05;
+	PINSEL2=0x00;
+	
+	IODIR0=0xfffffff<<2;
+	clk_init();
+	lcd_init();
+
+	
+	//baud rate value according to 3MHZ(PCLK=12MHZ///APB=4)
+	U0FCR=0x01;//for reset the fifos and to enable the fifo
+	U0LCR=0x83;//1 stop bit 8 bit data no parity enable dlab
+	U0DLM=0x00;
+	U0DLL=0x61;
+	while(1)
+	{
+		lcdcmd(0x01);
+		lcdstring("Show Your ID");
+		U0LCR=0x03;
+		for(i=0;i<12;i++)
+		{
+			U0FCR=0x07;
+			while(!(U0LSR & (1<<RDR)));
+			rcv_code[i]=U0RBR;
+		}
+		rcv_code[i]='\0';
+		lcdcmd(0x01);
+		lcdstring("Your Id Code Is:");
+		lcdcmd(0xc2);
+		lcdstring(rcv_code);
+		if(strcmp(rcv_code,std1)==0)
+		{
+			for(i=0;i<12;i++)
+			{
+				U0THR=std1[i];
+				while(!(U0LSR & (1<<THRE)));
+				U0FCR=0x07;
+			}
+			atnd1++;
+			lcdcmd(0x01);
+			lcdstring("Ram is Present");
+			lcdcmd(0xc0);
+			lcdstring("Total Atndc:");
+			if(atnd1>0 && atnd1<=9)
+			{
+				lcddata(atnd1+0x30);
+			}
+			else if(atnd1>9 && atnd1<=99)
+			{
+				lcddata((atnd1/10)+0x30);
+				lcddata((atnd1%10)+0x30);
+			}
+			delay(1000);
+		}
+		else if(strcmp(rcv_code,std2)==0)
+		{
+			for(i=0;i<12;i++)
+			{
+				U0THR=std2[i];
+				while(!(U0LSR & (1<<THRE)));
+				U0FCR=0x07;
+			}
+			atnd2++;
+			lcdcmd(0x01);
+			lcdstring("Shyam is Present");
+			lcdcmd(0xc0);
+			lcdstring("Total Atndc:");
+			if(atnd2>0 && atnd2<=9)
+			{
+				lcddata(atnd2+0x30);
+			}
+			else if(atnd2>9 && atnd2<=99)
+			{
+				lcddata((atnd2/10)+0x30);
+				lcddata((atnd2%10)+0x30);
+			}
+			delay(1000);
+		}
+		else
+		{
+			lcdcmd(0x01);
+			lcdstring("Invalid ID Code");
+			delay(1000);
+		}
+	}
+}

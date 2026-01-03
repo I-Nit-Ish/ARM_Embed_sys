@@ -1,0 +1,30 @@
+<html>
+<body>
+<pre>
+<h1>µVision Build Log</h1>
+<h2>Project:</h2>
+C:\Users\Nitish Deogam\Desktop\ARM\passenger_counter2\passenger_counter2.uvproj
+Project File Date:  06/19/2017
+
+<h2>Output:</h2>
+Build target 'Target 1'
+compiling passenger_counter2.c...
+passenger_counter2.c(56): warning:  #111-D: statement is unreachable
+passenger_counter2.c(57): warning:  #1-D: last line of file ends without a newline
+linking...
+Program Size: Code=1176 RO-data=16 RW-data=0 ZI-data=1256  
+FromELF: creating hex file...
+"passenger_counter2.axf" - 0 Error(s), 2 Warning(s).
+Build target 'Target 1'
+linking...
+Program Size: Code=1176 RO-data=16 RW-data=0 ZI-data=1256  
+FromELF: creating hex file...
+"passenger_counter2.axf" - 0 Error(s), 0 Warning(s).
+Build target 'Target 1'
+compiling passenger_counter2.c...
+passenger_counter2.c(56): warning:  #111-D: statement is unreachable
+passenger_counter2.c(57): warning:  #1-D: last line of file ends without a newline
+linking...
+Program Size: Code=1176 RO-data=16 RW-data=0 ZI-data=1256  
+FromELF: creating hex file...
+"passenger_counter2.axf" - 0 Error(s), 2 Warning(s).

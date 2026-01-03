@@ -1,0 +1,5 @@
+--cpu ARM7TDMI "startup.o" "passenger_counter2.o" 
+--strict --scatter "passenger_counter2.sct" 
+--summary_stderr --info summarysizes --map --xref --callgraph --symbols 
+--info sizes --info totals --info unused --info veneers 
+ --list ".\passenger_counter2.map" -o passenger_counter2.axf

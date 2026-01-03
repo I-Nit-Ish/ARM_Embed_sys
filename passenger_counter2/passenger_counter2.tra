@@ -1,0 +1,21 @@
+*** Creating Trace Output File 'passenger_counter2.tra' Ok.
+### Preparing for ADS-LD.
+### Creating ADS-LD Command Line
+### List of Objects: adding '"startup.o"'
+### List of Objects: adding '"passenger_counter2.o"'
+### ADS-LD Command completed:
+--cpu ARM7TDMI "startup.o" "passenger_counter2.o" 
+--strict --scatter "passenger_counter2.sct" 
+--summary_stderr --info summarysizes --map --xref --callgraph --symbols 
+--info sizes --info totals --info unused --info veneers 
+ --list ".\passenger_counter2.map" -o passenger_counter2.axf### Preparing Environment (PrepEnvAds)
+### ADS-LD Output File: 'passenger_counter2.axf'
+### ADS-LD Command File: 'passenger_counter2.lnp'
+### Checking for dirty Components...
+### Creating CmdFile 'passenger_counter2.lnp', Handle=0x000003B4
+### Writing '.lnp' file
+### ADS-LD Command file 'passenger_counter2.lnp' is ready.
+### ADS-LD: About to start ADS-LD Thread.
+### ADS-LD: executed with 0 errors
+### Updating obj list
+### LDADS_file() completed.

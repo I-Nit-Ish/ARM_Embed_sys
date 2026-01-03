@@ -1,0 +1,5 @@
+--cpu ARM7TDMI "startup.o" "sw_led_7seg_motor.o" 
+--strict --scatter "sw_led_7seg_motor.sct" 
+--summary_stderr --info summarysizes --map --xref --callgraph --symbols 
+--info sizes --info totals --info unused --info veneers 
+ --list ".\sw_led_7seg_motor.map" -o sw_led_7seg_motor.axf

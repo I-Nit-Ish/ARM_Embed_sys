@@ -1,0 +1,5 @@
+-c --cpu ARM7TDMI -g -O0 --apcs=interwork 
+-I C:\Keil\ARM\RV31\INC 
+-I C:\Keil\ARM\CMSIS\Include 
+-I C:\Keil\ARM\Inc\Philips 
+-o "7seg-00-99.o" --omf_browse "7seg-00-99.crf" --depend "7seg-00-99.d" "7seg-00-99.c"

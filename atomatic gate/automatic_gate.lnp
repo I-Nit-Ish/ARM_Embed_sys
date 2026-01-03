@@ -1,0 +1,5 @@
+--cpu ARM7TDMI "startup.o" "automatic_gate.o" 
+--strict --scatter "automatic_gate.sct" 
+--summary_stderr --info summarysizes --map --xref --callgraph --symbols 
+--info sizes --info totals --info unused --info veneers 
+ --list ".\automatic_gate.map" -o automatic_gate.axf

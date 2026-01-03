@@ -1,0 +1,5 @@
+--cpu ARM7TDMI "startup.o" "nsw_led.o" 
+--strict --scatter "nsw_led.sct" 
+--summary_stderr --info summarysizes --map --xref --callgraph --symbols 
+--info sizes --info totals --info unused --info veneers 
+ --list ".\nsw_led.map" -o nsw_led.axf

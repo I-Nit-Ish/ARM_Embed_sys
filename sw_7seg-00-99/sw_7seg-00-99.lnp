@@ -1,0 +1,5 @@
+--cpu ARM7TDMI "startup.o" "sw_7seg-00-99.o" 
+--strict --scatter "sw_7seg-00-99.sct" 
+--summary_stderr --info summarysizes --map --xref --callgraph --symbols 
+--info sizes --info totals --info unused --info veneers 
+ --list ".\sw_7seg-00-99.map" -o sw_7seg-00-99.axf

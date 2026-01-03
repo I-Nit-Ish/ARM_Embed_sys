@@ -1,0 +1,21 @@
+*** Creating Trace Output File 'ledseries2.tra' Ok.
+### Preparing for ADS-LD.
+### Creating ADS-LD Command Line
+### List of Objects: adding '"startup.o"'
+### List of Objects: adding '"ledseries2.o"'
+### ADS-LD Command completed:
+--cpu ARM7TDMI "startup.o" "ledseries2.o" 
+--strict --scatter "ledseries2.sct" 
+--summary_stderr --info summarysizes --map --xref --callgraph --symbols 
+--info sizes --info totals --info unused --info veneers 
+ --list ".\ledseries2.map" -o ledseries2.axf### Preparing Environment (PrepEnvAds)
+### ADS-LD Output File: 'ledseries2.axf'
+### ADS-LD Command File: 'ledseries2.lnp'
+### Checking for dirty Components...
+### Creating CmdFile 'ledseries2.lnp', Handle=0x00000628
+### Writing '.lnp' file
+### ADS-LD Command file 'ledseries2.lnp' is ready.
+### ADS-LD: About to start ADS-LD Thread.
+### ADS-LD: executed with 0 errors
+### Updating obj list
+### LDADS_file() completed.

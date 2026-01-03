@@ -1,0 +1,45 @@
+<html>
+<body>
+<pre>
+<h1>µVision Build Log</h1>
+<h2>Project:</h2>
+C:\Users\Nitish Deogam\Desktop\ARM\_motor\motor.uvproj
+Project File Date:  <unknown>
+
+<h2>Output:</h2>
+Build target 'Target 1'
+assembling Startup.s...
+compiling motor.c...
+motor.c(2): error:  #84: invalid combination of type specifiers
+motor.c(3): error:  #65: expected a ";"
+motor.c(10): warning:  #1-D: last line of file ends without a newline
+motor.c(10): warning: At end of source:  #12-D: parsing restarts here after previous syntax error
+Target not created
+Build target 'Target 1'
+compiling motor.c...
+motor.c(8): error:  #20: identifier "IOSET" is undefined
+motor.c(10): warning:  #1-D: last line of file ends without a newline
+Target not created
+Build target 'Target 1'
+compiling motor.c...
+motor.c(10): warning:  #1-D: last line of file ends without a newline
+linking...
+Program Size: Code=760 RO-data=16 RW-data=0 ZI-data=1256  
+FromELF: creating hex file...
+"motor.axf" - 0 Error(s), 1 Warning(s).
+Build target 'Target 1'
+compiling motor.c...
+motor.c(10): warning:  #111-D: statement is unreachable
+motor.c(11): warning:  #1-D: last line of file ends without a newline
+linking...
+Program Size: Code=760 RO-data=16 RW-data=0 ZI-data=1256  
+FromELF: creating hex file...
+"motor.axf" - 0 Error(s), 2 Warning(s).
+Build target 'Target 1'
+compiling motor.c...
+motor.c(10): warning:  #111-D: statement is unreachable
+motor.c(11): warning:  #1-D: last line of file ends without a newline
+linking...
+Program Size: Code=760 RO-data=16 RW-data=0 ZI-data=1256  
+FromELF: creating hex file...
+"motor.axf" - 0 Error(s), 2 Warning(s).

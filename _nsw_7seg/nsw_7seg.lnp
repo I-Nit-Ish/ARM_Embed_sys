@@ -1,0 +1,5 @@
+--cpu ARM7TDMI "startup.o" "nsw_7seg.o" 
+--strict --scatter "nsw_7seg.sct" 
+--summary_stderr --info summarysizes --map --xref --callgraph --symbols 
+--info sizes --info totals --info unused --info veneers 
+ --list ".\nsw_7seg.map" -o nsw_7seg.axf

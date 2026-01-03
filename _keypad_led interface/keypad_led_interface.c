@@ -1,0 +1,122 @@
+#include<lpc21xx.h>
+void delay(int n)
+{
+	int i,j;
+	for(i=0;i<n;++i)
+	for(j=0;j<1000;++j);
+}
+int main(void)
+{ 
+	PINSEL0=0x00000000;
+	PINSEL2=0x00000000;
+	IODIR0=0x000000F0;
+	IODIR1=0xFFFFFFFF;
+while (1)
+{
+	IOSET0&=(~(1<<4));
+	IOSET0|=((1<<5)|(1<<6)|(1<<7));
+if(IOSET0&(1<<0)==0)
+{while(!(IOSET0&(1<<0)));
+	IOSET1|=1<<16;
+	delay(1000);
+	IOCLR1|=1<<16;
+}
+if(IOSET0&(1<<1)==0)
+{while(!(IOSET0&(1<<1)));
+	IOSET1|=1<<17;
+	delay(1000);
+	IOCLR1|=1<<17;
+}	
+if(IOSET0&(1<<2)==0)
+{while(!(IOSET0&(1<<2)));
+	IOSET1|=1<<18;
+	delay(1000);
+	IOCLR1|=1<<18;
+}	
+if(IOSET0&(1<<3)==0)	
+{while(!(IOSET0&(1<<3)));
+	IOSET1|=1<<19;
+	delay(1000);
+	IOCLR1|=1<<19;
+}
+IOSET0&=(~(1<<5));
+	IOSET0|=((1<<4)|(1<<6)|(1<<7));
+if(IOSET0&(1<<0)==0)
+{while(!(IOSET0&(1<<0)));
+	IOSET1|=1<<20;
+	delay(1000);
+	IOCLR1|=1<<20;
+}
+if(IOSET0&(1<<1)==0)
+{while(!(IOSET0&(1<<1)));
+	IOSET1|=1<<21;
+	delay(1000);
+	IOCLR1|=1<<21;
+}
+if(IOSET0&(1<<2)==0)
+{while(!(IOSET0&(1<<2)));
+	IOSET1|=1<<22;
+	delay(1000);
+	IOCLR1|=1<<22;
+}	
+if(IOSET0&(1<<3)==0)	
+{while(!(IOSET0&(1<<3)));
+	IOSET1|=1<<23;
+	delay(1000);
+	IOCLR1|=1<<23;
+}
+IOSET0&=(~(1<<6));
+	IOSET0|=((1<<5)|(1<<4)|(1<<7));
+if(IOSET0&(1<<0)==0)
+{while(!(IOSET0&(1<<0)));
+	IOSET1|=1<<24;
+	delay(1000);
+	IOCLR1|=1<<24;
+}
+if(IOSET0&(1<<1)==0)
+{while(!(IOSET0&(1<<1)));
+	IOSET1|=1<<25;
+	delay(1000);
+	IOCLR1|=1<<25;
+}
+if(IOSET0&(1<<2)==0)
+{while(!(IOSET0&(1<<2)));
+	IOSET1|=1<<26;
+	delay(1000);
+	IOCLR1|=1<<26;
+}	
+if(IOSET0&(1<<3)==0)	
+{while(!(IOSET0&(1<<3)));
+	IOSET1|=1<<27;
+	delay(1000);
+	IOCLR1|=1<<27;
+}
+IOSET0&=(~(1<<7));
+	IOSET0|=((1<<5)|(1<<6)|(1<<4));
+if(IOSET0&(1<<0)==0)
+{while(!(IOSET0&(1<<0)));
+	IOSET1|=1<<28;
+	delay(1000);
+	IOCLR1|=1<<28;
+}
+if(IOSET0&(1<<1)==0)
+{while(!(IOSET0&(1<<1)));
+	IOSET1|=1<<29;
+	delay(1000);
+	IOCLR1|=1<<29;
+}
+if(IOSET0&(1<<2)==0)
+{while(!(IOSET0&(1<<2)));
+	IOSET1|=1<<30;
+	delay(1000);
+	IOCLR1|=1<<30;
+}	
+if(IOSET0&(1<<3)==0)	
+{while(!(IOSET0&(1<<3)));
+	IOSET1|=1<<31;
+	delay(1000);
+	IOCLR1|=1<<31;
+}
+}
+return 0;
+}

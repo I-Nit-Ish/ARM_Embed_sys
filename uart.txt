@@ -1,0 +1,129 @@
+#include<lpc214x.h>
+#define sw 15
+#define rs 16
+#define rw 17
+#define en 18
+void delay(int time)
+{
+	int i,j;
+	for(i=0;i<time;i++)
+	for(j=0;j<10000;j++);
+}
+void  clk_init()
+{
+	PLL0CON = 0x01;//to enable PLL
+	PLL0CFG = 0x24;//to configure PLL for 60MHz at 12MHz crystal frequency
+	PLL0FEED = 0xAA;//PLLFEED to enable PLL circuit
+	PLL0FEED = 0x55;//we have to follow the feed sequence
+	while(!(PLL0STAT & (1<<10)));//waiting for PLOCK bit
+	PLL0CON = 0x03;//enabling & connecting the PLL o/p for rest of the peripheral
+	PLL0FEED = 0xAA;//FEED sequence to enable & connect
+	PLL0FEED = 0x55;//Repeating the above step
+	VPBDIV = 0x01;//selecting PCLK=1/4CCLK
+}
+//function for transmitting char
+void txdata(char ch)
+{
+	U0THR=ch;//transmit data char 
+	while(!(U0LSR & (1<<6)));//wait for transmission
+}
+//function for transmitting string
+void txstring(char *str)
+{
+	while(*str)
+	{
+		U0THR=*str;//transmit data char 
+		while(!(U0LSR & (1<<6)));//wait for transmission
+		str++;
+	}
+}
+void lcdcmd(char ch)
+{
+	IO0SET = (ch>>4 & 0xf)<<19;//writing command
+	IO0CLR = 1<<rs;//rs as for command register
+	IO0CLR = 1<<rw;//rw=0 for write mode
+	IO0SET = 1<<en;//en=1 for high to signal
+	delay(10);
+	IO0CLR = 1<<en;//en=0;
+	
+	IO0CLR = (ch>>4 & 0xf)<<19;//clearing command values
+	
+	IO0SET = (ch & 0xf)<<19;//writing command
+	IO0CLR = 1<<rs;//rs as for command register
+	IO0CLR = 1<<rw;//rw=0 for write mode
+	IO0SET = 1<<en;//en=1 for high to signal
+	delay(10);
+	IO0CLR = 1<<en;//en=0;
+	
+	IO0CLR = (ch & 0xf)<<19;//clearing command values
+}
+void lcdinit()
+{
+	lcdcmd(0x02);//lcd initialise for 4bit mode 
+	lcdcmd(0x28);//lcd initialise for 16*2 mode
+	lcdcmd(0x01);//lcd clear
+	lcdcmd(0x0e);//display enable
+}
+void lcddata(char ch)
+{
+	IO0SET = (ch>>4 & 0xf)<<19;//data 
+	IO0SET = 1<<rs;//rs=1 for data register
+	IO0CLR = 1<<rw;//rw=0 for write mode
+	IO0SET = 1<<en;//en=1 for high to low
+	delay(10);
+	IO0CLR = 1<<en;//en=0;
+	
+	IO0CLR = (ch>>4 & 0xf)<<19;//clearing previous data
+	
+	
+	
+	IO0SET = (ch & 0xf)<<19;//data 
+	IO0SET = 1<<rs;//rs=1 for data register
+	IO0CLR = 1<<rw;//rw=0 for write mode
+	IO0SET = 1<<en;//en=1 for high to low
+	delay(10);
+	IO0CLR = 1<<en;//en=0;
+	
+	IO0CLR = (ch & 0xf)<<19;//clearing previous data
+}
+void lcdstring(char *str)
+{
+	while(*str)
+	{
+		lcddata(*str);
+		str++;
+	}
+}
+
+int main()
+{
+	int i;
+	char str[5];
+	
+	clk_init();
+	lcdinit();
+	PINSEL0 = 0x05;//for TXD & RXD Pins
+	IO0DIR = IO0DIR | 0x7f<<16;//lcd
+	IO0DIR = IO0DIR & (~(1<<sw));//decalring the pin as i/p pin
+	U0LCR = 0x83;//for 8bit data & DLAB bit
+	U0DLL = 0x86;//for baud rate
+	U0DLM = 0x01;//baud rate
+	U0LCR = 0x03;//for Disabling the DLAB bit
+	lcdcmd(0x01);
+	lcdstring("Response of GSM:");
+	while(1)
+	{
+		lcdcmd(0xc0);
+		if(!(IO0PIN & (1<<sw)))
+		{
+			txstring("ATD+919650440003;\r\ n");
+			for(i=0;i<30;i++)
+			{
+				while(!(U0LSR & (1<<0)));
+				str[i]=U0RBR;
+			}
+			str[i]='\0';
+			lcdstring(str);
+		}
+	}
+}

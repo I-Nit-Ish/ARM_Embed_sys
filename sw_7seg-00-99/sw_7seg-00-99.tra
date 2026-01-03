@@ -1,0 +1,21 @@
+*** Creating Trace Output File 'sw_7seg-00-99.tra' Ok.
+### Preparing for ADS-LD.
+### Creating ADS-LD Command Line
+### List of Objects: adding '"startup.o"'
+### List of Objects: adding '"sw_7seg-00-99.o"'
+### ADS-LD Command completed:
+--cpu ARM7TDMI "startup.o" "sw_7seg-00-99.o" 
+--strict --scatter "sw_7seg-00-99.sct" 
+--summary_stderr --info summarysizes --map --xref --callgraph --symbols 
+--info sizes --info totals --info unused --info veneers 
+ --list ".\sw_7seg-00-99.map" -o sw_7seg-00-99.axf### Preparing Environment (PrepEnvAds)
+### ADS-LD Output File: 'sw_7seg-00-99.axf'
+### ADS-LD Command File: 'sw_7seg-00-99.lnp'
+### Checking for dirty Components...
+### Creating CmdFile 'sw_7seg-00-99.lnp', Handle=0x000003B0
+### Writing '.lnp' file
+### ADS-LD Command file 'sw_7seg-00-99.lnp' is ready.
+### ADS-LD: About to start ADS-LD Thread.
+### ADS-LD: executed with 0 errors
+### Updating obj list
+### LDADS_file() completed.

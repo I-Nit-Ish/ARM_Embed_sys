@@ -1,0 +1,5 @@
+--cpu ARM7TDMI "startup.o" "led1.o" 
+--strict --scatter "led1.sct" 
+--summary_stderr --info summarysizes --map --xref --callgraph --symbols 
+--info sizes --info totals --info unused --info veneers 
+ --list ".\led1.map" -o led1.axf
